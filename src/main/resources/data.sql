@@ -22,10 +22,10 @@ INSERT INTO items (title, description, starting_price, reserve_price, category_i
 
 -- 4. Auctions
 -- Note: Using DATEADD for H2 instead of interval
-INSERT INTO auctions (item_id, start_time, end_time, current_bid, status) VALUES
-(1, CURRENT_TIMESTAMP, DATEADD('DAY', 7, CURRENT_TIMESTAMP), 1000.00, 'ACTIVE'),
-(2, DATEADD('DAY', -10, CURRENT_TIMESTAMP), DATEADD('DAY', -1, CURRENT_TIMESTAMP), 850.00, 'CLOSED'),
-(3, DATEADD('DAY', 1, CURRENT_TIMESTAMP), DATEADD('DAY', 8, CURRENT_TIMESTAMP), 5000.00, 'PENDING');
+INSERT INTO auctions (item_id, start_time, end_time, current_bid, status,version) VALUES
+(1, CURRENT_TIMESTAMP, DATEADD('DAY', 7, CURRENT_TIMESTAMP), 1000.00, 'ACTIVE',0),
+(2, DATEADD('DAY', -10, CURRENT_TIMESTAMP), DATEADD('DAY', -1, CURRENT_TIMESTAMP), 850.00, 'CLOSED',0),
+(3, DATEADD('DAY', 1, CURRENT_TIMESTAMP), DATEADD('DAY', 8, CURRENT_TIMESTAMP), 5000.00, 'PENDING',0);
 
 -- 5. Bids
 INSERT INTO bids (auction_id, user_id, bid_amount, bid_time) VALUES

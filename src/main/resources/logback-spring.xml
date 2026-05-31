@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+
+    <!-- 1. Define a variable for the log directory -->
+    <property name="LOG_PATH" value="logs" />
+
+    <!-- 2. CONSOLE Appender: Prints logs to your IntelliJ console -->
+    <appender name="ConsoleAppender" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <!-- Format: Date [Thread] Level Class - Message -->
+            <pattern>%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n</pattern>
+        </encoder>
+    </appender>
+
+    <!-- 3. FILE Appender: Saves logs to a file -->
+    <appender name="FileAppender" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <file>${LOG_PATH}/auction-app.log</file>
+
+        <!-- Rolling Policy: Creates a new file every day or when size reaches 10MB -->
+        <rollingPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
+            <fileNamePattern>${LOG_PATH}/archived/auction-app.%d{yyyy-MM-dd}.%i.log</fileNamePattern>
+            <maxFileSize>10MB</maxFileSize>
+            <maxHistory>30</maxHistory> <!-- Keep logs for 30 days -->
+            <totalSizeCap>1GB</totalSizeCap>
+        </rollingPolicy>
+
+        <encoder>
+            <pattern>%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n</pattern>
+        </encoder>
+    </appender>
+
+    <!-- 4. ERROR-ONLY File: A separate file just for crashes -->
+    <appender name="ErrorAppender" class="ch.qos.logback.core.FileAppender">
+        <file>${LOG_PATH}/errors.log</file>
+        <filter class="ch.qos.logback.classic.filter.ThresholdFilter">
+            <level>ERROR</level>
+        </filter>
+        <encoder>
+            <pattern>%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n</pattern>
+        </encoder>
+    </appender>
+
+    <!-- 5. ENVIRONMENT PROFILES: Different logging for Dev vs Prod -->
+
+    <!-- DEV PROFILE: Log everything to console -->
+    <springProfile name="dev">
+        <root level="INFO">
+            <appender-ref ref="ConsoleAppender" />
+        </root>
+        <!-- Make our specific package very detailed -->
+        <logger name="com.webapi.restapi" level="DEBUG" />
+    </springProfile>
+
+    <!-- PROD PROFILE: Log to file, hide debug logs -->
+    <springProfile name="prod">
+        <root level="INFO">
+            <appender-ref ref="ConsoleAppender" />
+            <appender-ref ref="FileAppender" />
+            <appender-ref ref="ErrorAppender" />
+        </root>
+        <logger name="com.webapi.restapi" level="INFO" />
+    </springProfile>
+
+</configuration>

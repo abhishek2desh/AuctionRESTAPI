@@ -2,6 +2,7 @@ package com.webapi.restapi.entity;
 
 
 import com.fasterxml.jackson.annotation.JsonBackReference;
+import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.persistence.*;
 
 import java.math.BigDecimal;
@@ -9,6 +10,7 @@ import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "bids")
+@Schema(hidden = true)
 public class Bid {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

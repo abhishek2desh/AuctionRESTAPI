@@ -1,6 +1,7 @@
 package com.webapi.restapi.entity;
 
 import com.fasterxml.jackson.annotation.JsonManagedReference;
+import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.persistence.*;
 
 import java.math.BigDecimal;
@@ -8,6 +9,7 @@ import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "items")
+@Schema(hidden = true)
 public class Item {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

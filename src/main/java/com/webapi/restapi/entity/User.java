@@ -1,6 +1,7 @@
 package com.webapi.restapi.entity;
 
 import com.fasterxml.jackson.annotation.JsonManagedReference;
+import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.persistence.*;
 
 import java.time.LocalDateTime;
@@ -8,6 +9,7 @@ import java.util.List;
 
 @Entity
 @Table(name = "users")
+@Schema(hidden = true)
 public class User {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
